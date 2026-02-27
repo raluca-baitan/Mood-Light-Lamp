@@ -7,7 +7,7 @@
 #   * the ARMv8-M Mainline (thumbv8m.main) architecture
 #   * that runs bare metal, without an operating system available (none)
 #   * uses the Embedded Application Binary Interface (eabi) with hardware floating point support (hf)
-target = "thumbv8m.main-none-eabihf"
+target = "thumbv6m-none-eabi"
 
 # This section is used for defining the executable that will run when we use the `cargo run` command.
 [target.'cfg(all(target_arch = "arm", target_os = "none"))']

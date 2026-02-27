@@ -5,24 +5,25 @@ edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-# RP2350 HAL
-embassy-rp = { version = "0.3.0", git = "https://github.com/embassy-rs/embassy", rev = "2e7a2b6", features = ["defmt", "unstable-pac", "time-driver", "critical-section-impl", "rp235xa", "binary-info"] }
+# Embassy RP2040 HAL
+embassy-rp = { git = "https://github.com/embassy-rs/embassy", branch = "main", features = ["defmt", "unstable-pac", "time-driver", "critical-section-impl", "rp2040", "binary-info"] }
 
 # Async/await executor
-embassy-executor = { version = "0.7.0", git = "https://github.com/embassy-rs/embassy", rev = "2e7a2b6", features = ["task-arena-size-98304", "arch-cortex-m", "executor-thread", "executor-interrupt", "defmt"] }
+embassy-executor = { git = "https://github.com/embassy-rs/embassy", branch = "main", features = ["task-arena-size-98304", "arch-cortex-m", "executor-thread", "executor-interrupt", "defmt"] }
 
 # Statically allocated, initialized at runtime cell
 static_cell = "2.1"
+portable-atomic = { version = "1.5", features = ["critical-section"] }
 
 # Defmt support
 defmt = "0.3"
 
 # WiFi Chip
-cyw43 = { version = "0.3.0", git = "https://github.com/embassy-rs/embassy", rev = "2e7a2b6", features = ["defmt", "firmware-logs"] }
-cyw43-pio = { version = "0.3.0", git = "https://github.com/embassy-rs/embassy", rev = "2e7a2b6", features = ["defmt"] }
+cyw43 = { git = "https://github.com/embassy-rs/embassy", branch = "main", features = ["defmt", "firmware-logs"] }
+cyw43-pio = { git = "https://github.com/embassy-rs/embassy", branch = "main", features = ["defmt"] }
 
 # Random number generators
 rand = { version = "0.8.5", default-features = false }
 
 # Network stack
-embassy-net = { version = "0.7.0", git = "https://github.com/embassy-rs/embassy", rev = "2e7a2b6", features = ["defmt", "tcp", "udp", "raw", "dhcpv4", "medium-ethernet", "dns"] }
+embassy-net = { git = "https://github.com/embassy-rs/embassy", branch = "main", features = ["defmt", "tcp", "udp", "raw", "dhcpv4", "medium-ethernet", "dns"] }
